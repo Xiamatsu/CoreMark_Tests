@@ -38,6 +38,8 @@ Original Author: Shay Gal-on
   #define __RAM_PROC  __ramfunc
 #elif defined(__GNUC__)  
   #define __RAM_PROC  __attribute__((aligned(4),section(".highcode"),noinline))
+  //#define __RAM_PROC  __attribute__((aligned(4),section(".highcode")))
+  //#define __RAM_PROC  __attribute__((aligned(4),section(".x_code"),noinline))
 #endif
 
 #else
