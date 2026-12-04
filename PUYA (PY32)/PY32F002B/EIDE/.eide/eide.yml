@@ -1,5 +1,5 @@
 version: "4.1"
-name: F040_CoreMark
+name: F002B_CoreMark
 type: ARM
 deviceName: null
 packDir: null
@@ -107,9 +107,9 @@ targets:
         bin: ""
         config: .eide/debug.pyocd.yaml
         otherCmds: '"--pack=..\Packs\Puya.PY32F0xx_DFP.1.2.15.pack"'
-        speed: 4M
-        targetName: py32f002Bx5
-    uploader: JLink
+        speed: 8M
+        targetName: py32f002bx5
+    uploader: pyOCD
   Release:
     cppPreprocessAttrs:
       defineList:
@@ -180,8 +180,8 @@ targets:
       pyOCD:
         baseAddr: "0x08000000"
         bin: ""
-        config: .eide/debug.pyocd.yaml
+        config: .eide/release.pyocd.yaml
         otherCmds: '"--pack=..\Packs\Puya.PY32F0xx_DFP.1.2.15.pack"'
         speed: 4M
-        targetName: py32f002Bx5
-    uploader: JLink
+        targetName: py32f002bx5
+    uploader: pyOCD

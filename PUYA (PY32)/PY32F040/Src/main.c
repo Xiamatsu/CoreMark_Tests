@@ -47,8 +47,7 @@
 /* Private user code ---------------------------------------------------------*/
 /* Private macro -------------------------------------------------------------*/
 /* Private function prototypes -----------------------------------------------*/
-extern void SetSystemCoreClock(uint32_t);
-static void APP_SystemClockConfig(void);
+static void APP_SystemClockConfig(uint32_t);
 static void APP_USART_Config(void);
 void SysTick_Init(uint32_t);
 void SysTick_Stop_time(void);
@@ -63,7 +62,9 @@ extern int CoreMark(void);
 int main(void)
 {
   /* Configure Systemclock */
-  APP_SystemClockConfig();
+  /* Select  8,12,16,24,32,48,66,72 MHz   (66 - is real  22,12*3 = 66,36 MHz)*/
+  APP_SystemClockConfig( 72 );
+  
   /* Initialize USART(for printf use) */
   APP_USART_Config();
 
@@ -79,72 +80,65 @@ int main(void)
   * @param  None
   * @retval None
   */
-
-#define PLL72
-//#define PLL48
-
-static void APP_SystemClockConfig(void)
+static void APP_SystemClockConfig(uint32_t freq)
 {
-#if  defined(PLL72)  
-  /* Start PLL */
-  // 72 MHz	
-  RCC->PLLCFGR = RCC_PLLCFGR_PLLSRC_HSI | (1 << RCC_PLLCFGR_PLLMUL_Pos);
-	
-  RCC->CR |= RCC_CR_PLLON;
-  while (!(RCC->CR & RCC_CR_PLLRDY));
+    if ( freq > 24 ) {
+        // PLL
+        if ( freq > 48 ) {
+            // WS = 2
+            FLASH->ACR = (FLASH->ACR & ~FLASH_ACR_LATENCY_Msk) | (2 << FLASH_ACR_LATENCY_Pos);
+            if ( freq == 72 ) {
+                // HSI = 24 MHz
+                RCC->ICSCR = (RCC->ICSCR & 0xFFFF0000) |  (*(uint16_t *)(0x1fff3220));
+            } else if ( freq == 66 ) {
+                // HSI = 22,12 MHz
+                RCC->ICSCR = (RCC->ICSCR & 0xFFFF0000) |  (*(uint16_t *)(0x1fff3218));
+                SystemCoreClock = 66360000;
+            }      
+            // PLLMUL = 3
+            RCC->PLLCFGR = RCC_PLLCFGR_PLLSRC_HSI | (1 << RCC_PLLCFGR_PLLMUL_Pos);
 
-  /* SYSCLK = PLL  and  wait is ready */
-  // 72 MHz	
-  FLASH->ACR = (FLASH->ACR & ~FLASH_ACR_LATENCY_Msk) | (2 << FLASH_ACR_LATENCY_Pos);
-	
-  //FLASH->ACR = (FLASH->ACR & ~0x700) | (0 << 8);	
-  __NOP();	
-  __NOP();	
+        } else {    //   24 < f <= 48
+            //  WS = 1
+            FLASH->ACR = (FLASH->ACR & ~FLASH_ACR_LATENCY_Msk) | (1 << FLASH_ACR_LATENCY_Pos);
+            if ( freq == 48 ) {
+                // HSI = 24 MHz
+                RCC->ICSCR = (RCC->ICSCR & 0xFFFF0000) |  (*(uint16_t *)(0x1fff3220));
+            } else if ( freq == 32 ) {
+                // HSI = 16 MHz
+                RCC->ICSCR = (RCC->ICSCR & 0xFFFF0000) |  (*(uint16_t *)(0x1fff3210));
+            }      
+            // PLLMUL = 2
+            RCC->PLLCFGR |= RCC_PLLCFGR_PLLSRC_HSI;
+            RCC->PLLCFGR &= ~RCC_PLLCFGR_PLLMUL_Msk;
+        }
+        // Run PLL
+        RCC->CR |= RCC_CR_PLLON;
+        while (!(RCC->CR & RCC_CR_PLLRDY));
+        //  set  SYSCLK = PLL  
+        RCC->CFGR = (RCC->CFGR & ~RCC_CFGR_SW_Msk) | RCC_CFGR_SWS_PLL >> 3;
+        while ((RCC->CFGR & RCC_CFGR_SWS_Msk) != RCC_CFGR_SWS_PLL);
 
-  RCC->CFGR = (RCC->CFGR & ~RCC_CFGR_SW_Msk) | RCC_CFGR_SWS_PLL >> 3;
-  while ((RCC->CFGR & RCC_CFGR_SWS_Msk) != RCC_CFGR_SWS_PLL);
-    
-  /* Update CMSIS variable (which can be updated also through SystemCoreClockUpdate function) */
-  SetSystemCoreClock(72000000);
-#elif defined(PLL48)  
-  /* Start PLL */
-  // 48 MHz	
-  RCC->PLLCFGR &= ~RCC_PLLCFGR_PLLMUL;
-  RCC->PLLCFGR |= RCC_PLLCFGR_PLLSRC_HSI;
-	
-  RCC->CR |= RCC_CR_PLLON;
-  while (!(RCC->CR & RCC_CR_PLLRDY));
-  
-  /* SYSCLK = PLL  and  wait is ready */
-  // 48 MHz	
-  FLASH->ACR = (FLASH->ACR & ~FLASH_ACR_LATENCY_Msk) | (1 << FLASH_ACR_LATENCY_Pos);
-  //FLASH->ACR = (FLASH->ACR & ~0x700) | (0 << 8);	
-  __NOP();	
-  __NOP();	
-
-  RCC->CFGR = (RCC->CFGR & ~RCC_CFGR_SW_Msk) | RCC_CFGR_SWS_PLL >> 3;
-  while ((RCC->CFGR & RCC_CFGR_SWS_Msk) != RCC_CFGR_SWS_PLL);
-    
-  /* Update CMSIS variable (which can be updated also through SystemCoreClockUpdate function) */
-  SetSystemCoreClock(48000000);
-#else  
-  FLASH->ACR &= ~FLASH_ACR_LATENCY_Msk;
-  //FLASH->ACR = (FLASH->ACR & ~0x700) | (7 << 8);	
-  __NOP();	
-  __NOP();	
-
-  /* Set AHB divider: HCLK = SYSCLK/2 */
-  //RCC->CR = (RCC->CR & ~RCC_CR_HSIDIV_Msk) | (1 << RCC_CR_HSIDIV_Pos);  
-
-  /* Set AHB divider: HCLK = SYSCLK */
-  //RCC->CR = (RCC->CR & ~RCC_CR_HSIDIV_Msk) | (0 << RCC_CR_HSIDIV_Pos);  
-
-  SetSystemCoreClock(24000000);
-  //SetSystemCoreClock(12000000);
-#endif
-
-  //SystemCoreClockUpdate();
-  //SysTick_Init(SYSTICK_1MS);
+    } else {  //   f <= 24
+        // WS = 0
+        FLASH->ACR &= ~FLASH_ACR_LATENCY_Msk;
+        if ( freq == 24 ) {
+            // HSI = 24 MHz
+            RCC->ICSCR = (RCC->ICSCR & 0xFFFF0000) |  (*(uint16_t *)(0x1fff3220));
+        } else if ( freq == 16 ) {
+            // HSI = 16 MHz
+            RCC->ICSCR = (RCC->ICSCR & 0xFFFF0000) |  (*(uint16_t *)(0x1fff3210));
+        } else if ( freq == 12 ) {
+            // HSI = 24 MHz
+            RCC->ICSCR = (RCC->ICSCR & 0xFFFF0000) |  (*(uint16_t *)(0x1fff3220));
+            // SYSCLK = HSI/2
+            RCC->CR = (RCC->CR & ~RCC_CR_HSIDIV_Msk) | (1 << RCC_CR_HSIDIV_Pos);  
+        } else if ( freq == 8 ) {
+            // HSI = 8 MHz
+            RCC->ICSCR = (RCC->ICSCR & 0xFFFF0000) |  (*(uint16_t *)(0x1fff3208));
+        }
+    }
+    if ( freq != 66 )  SystemCoreClock = freq * 1000000;
 }
 
 static void APP_USART_Config(void) {
