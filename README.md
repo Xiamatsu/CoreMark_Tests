@@ -22,8 +22,15 @@ The test results are available in a spreadsheet in the cloud.<br>
   N32G430F8S7   - Cortex-M4F, 128MHz,  64K Flash, 16K RAM, tssop-20   //  UART1 TX - PA4  /pin 10
   N32L406CBL7   - Cortex-M4F,  64MHz, 128K Flash, 24K RAM,  lqfp-48   //  UART1 TX - PA9  /pin 30
   PY32F030K28T6 - Cortex-M0+,  48MHz,  64K Flash,  8K RAM,  lqfp-32   //  UART2 TX - PA2  /pin 8
+  PY32F040C1BT6 - Cortex-M0+,  72MHz, 128K Flash, 16K RAM,  lqfp-48   //  UART2 TX - PA2  /pin 12
   STM32C011F6P6 - Cortex-M0+,  48MHz,  32K Flash,  6K RAM, tssop-20   //  UART2 TX - PA2  /pin 9
   STM32F042K6T6 - Cortex-M0,   48MHz,  32K Flash,  6K RAM,  lqfp-32   //  UART2 TX - PA2  /pin 8
   STM32F103C6T6 - Cortex-M3,   72MHz,  32K Flash, 10K RAM,  lqfp-48   //  UART2 TX - PA2  /pin 12
 ```  
 
+### New: 
+
+PY32F040 - add preprocessor define<br>  
+
+- RUN_TEST_SRAM  -  global define for test Coremark in RAM
+- VECT_TAB_SRAM  -  global setdefine for relocate vector table to RAM 
