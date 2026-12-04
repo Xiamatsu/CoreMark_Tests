@@ -33,4 +33,4 @@ The test results are available in a spreadsheet in the cloud.<br>
 PY32F040 - add preprocessor define<br>  
 
 - RUN_TEST_SRAM  -  global define for test Coremark in RAM
-- VECT_TAB_SRAM  -  global setdefine for relocate vector table to RAM 
+- VECT_TAB_SRAM  -  global define for relocate vector table to RAM 
