@@ -18,6 +18,7 @@ Original Author: Shay Gal-on
 
 #include "coremark.h"
 /* local functions */
+__RAM_PROC
 enum CORE_STATE core_state_transition(ee_u8 **instr, ee_u32 *transition_count);
 
 /*

@@ -21,6 +21,20 @@ Original Author: Shay Gal-on
 */
 #ifndef CORE_PORTME_H
 #define CORE_PORTME_H
+
+#define ITERATIONS 4000
+
+//#define RUN_TEST_SRAM
+
+#ifdef RUN_TEST_SRAM
+  //#define __RAM_PROC  __attribute__((aligned(4),section(".highcode"),noinline))
+  #define __RAM_PROC  __attribute__((aligned(4),section(".highcode")))
+#else
+  #define __RAM_PROC
+#endif
+
+
+
 /************************/
 /* Data types and settings */
 /************************/
@@ -48,14 +62,14 @@ Original Author: Shay Gal-on
         Define to 1 if the platform has stdio.h.
 */
 #ifndef HAS_STDIO
-#define HAS_STDIO 1
+#define HAS_STDIO 0
 #endif
 /* Configuration : HAS_PRINTF
         Define to 1 if the platform has stdio.h and implements the printf
    function.
 */
 #ifndef HAS_PRINTF
-#define HAS_PRINTF 1
+#define HAS_PRINTF 0
 #endif
 
 /* Definitions : COMPILER_VERSION, COMPILER_FLAGS, MEM_LOCATION
@@ -73,7 +87,7 @@ Original Author: Shay Gal-on
     "-o3" /* "Please put compiler flags here (e.g. -o3)" */
 #endif
 #ifndef MEM_LOCATION
-#define MEM_LOCATION "STACK"
+#define MEM_LOCATION "STATIC"
 #endif
 
 /* Data Types :
@@ -129,7 +143,7 @@ typedef ee_u32 CORE_TICKS;
         MEM_STACK - to allocate the data block on the stack (NYI).
 */
 #ifndef MEM_METHOD
-#define MEM_METHOD MEM_STACK
+#define MEM_METHOD MEM_STATIC
 #endif
 
 /* Configuration : MULTITHREAD
@@ -186,7 +200,6 @@ typedef ee_u32 CORE_TICKS;
         Not used for this simple port, must contain the value 1.
 */
 
-#define ITERATIONS 4000
 
 
 extern ee_u32 default_num_contexts;

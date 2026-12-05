@@ -10,6 +10,7 @@
 * microcontroller manufactured by Nanjing Qinheng Microelectronics.
 *******************************************************************************/
 #include "ch32x035_it.h"
+#include "core_portme.h"
 
 void NMI_Handler(void) __attribute__((interrupt("WCH-Interrupt-fast")));
 void HardFault_Handler(void) __attribute__((interrupt("WCH-Interrupt-fast")));
@@ -45,6 +46,7 @@ void HardFault_Handler(void)
 
 
 //extern volatile uint32_t Tick;
+__RAM_PROC
 void SysTick_Handler(void)
 {
     /* User Code begin SysTick_IRQn */

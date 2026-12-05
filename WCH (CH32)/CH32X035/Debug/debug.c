@@ -38,6 +38,7 @@ void Delay_Init(void)
 
 void systick_Init(void)
 {
+    SetVTFIRQ((uint32_t)SysTick_Handler,SysTicK_IRQn,0,ENABLE);
     NVIC_SetPriority(SysTicK_IRQn,0xff);
     NVIC_EnableIRQ(SysTicK_IRQn);
     SysTick->CTLR= 0;

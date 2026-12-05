@@ -190,7 +190,7 @@ static void SetSysClockTo16_HSI(void)
 
     /* Flash 0 wait state */
     FLASH->ACTLR &= (uint32_t)((uint32_t)~FLASH_ACTLR_LATENCY);
-    FLASH->ACTLR |= (uint32_t)FLASH_ACTLR_LATENCY_1;
+    //FLASH->ACTLR |= (uint32_t)FLASH_ACTLR_LATENCY_1;
 }
 
 #elif defined SYSCLK_FREQ_24MHz_HSI

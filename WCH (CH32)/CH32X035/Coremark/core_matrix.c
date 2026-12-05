@@ -35,12 +35,19 @@ zero). NxN Matrix C - used for the result.
         The actual values for A and B must be derived based on input that is not
 available at compile time.
 */
+__RAM_PROC
 ee_s16 matrix_test(ee_u32 N, MATRES *C, MATDAT *A, MATDAT *B, MATDAT val);
+__RAM_PROC
 ee_s16 matrix_sum(ee_u32 N, MATRES *C, MATDAT clipval);
+__RAM_PROC
 void   matrix_mul_const(ee_u32 N, MATRES *C, MATDAT *A, MATDAT val);
+__RAM_PROC
 void   matrix_mul_vect(ee_u32 N, MATRES *C, MATDAT *A, MATDAT *B);
+__RAM_PROC
 void   matrix_mul_matrix(ee_u32 N, MATRES *C, MATDAT *A, MATDAT *B);
+__RAM_PROC
 void   matrix_mul_matrix_bitextract(ee_u32 N, MATRES *C, MATDAT *A, MATDAT *B);
+__RAM_PROC
 void   matrix_add_const(ee_u32 N, MATDAT *A, MATDAT val);
 
 #define matrix_test_next(x)      (x + 1)

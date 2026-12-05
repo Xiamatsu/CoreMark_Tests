@@ -50,11 +50,16 @@ input for the operation.
 
 /* local functions */
 
+__RAM_PROC
 list_head *core_list_find(list_head *list, list_data *info);
+__RAM_PROC
 list_head *core_list_reverse(list_head *list);
+__RAM_PROC
 list_head *core_list_remove(list_head *item);
+__RAM_PROC
 list_head *core_list_undo_remove(list_head *item_removed,
                                  list_head *item_modified);
+//__RAM_PROC
 list_head *core_list_insert_new(list_head * insert_point,
                                 list_data * info,
                                 list_head **memblock,
@@ -62,11 +67,12 @@ list_head *core_list_insert_new(list_head * insert_point,
                                 list_head * memblock_end,
                                 list_data * datablock_end);
 typedef ee_s32 (*list_cmp)(list_data *a, list_data *b, core_results *res);
+__RAM_PROC
 list_head *core_list_mergesort(list_head *   list,
                                list_cmp      cmp,
                                core_results *res);
 
-ee_s16
+__RAM_PROC ee_s16
 calc_func(ee_s16 *pdata, core_results *res)
 {
     ee_s16 data = *pdata;
@@ -117,7 +123,7 @@ calc_func(ee_s16 *pdata, core_results *res)
 
         Can be used by mergesort.
 */
-ee_s32
+__RAM_PROC ee_s32
 cmp_complex(list_data *a, list_data *b, core_results *res)
 {
     ee_s16 val1 = calc_func(&(a->data16), res);
@@ -130,7 +136,7 @@ cmp_complex(list_data *a, list_data *b, core_results *res)
 
         Can be used by mergesort.
 */
-ee_s32
+__RAM_PROC ee_s32
 cmp_idx(list_data *a, list_data *b, core_results *res)
 {
     if (res == NULL)

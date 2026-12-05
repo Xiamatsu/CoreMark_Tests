@@ -31,9 +31,14 @@ The test results are available in a spreadsheet in the cloud.<br>
 
 ### New: 
 
-PY32F040 - add preprocessor define  
+PY32F002B - minimum Coremark - 24K Flash 3K RAM
+
+PY32F040  - update - add test in RAM  
 
 - RUN_TEST_SRAM  -  global define for test Coremark in RAM
 - VECT_TAB_SRAM  -  global define for relocate vector table to RAM 
 
-PY32F002B - minimum Coremark - 24K Flash 3K RAM
+CH32X035  - update - add test in RAM
+
+- RUN_TEST_SRAM  -  global define for test Coremark in RAM
+- SysTick timer handler define as VTF0 

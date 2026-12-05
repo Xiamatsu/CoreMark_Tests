@@ -45,6 +45,7 @@ Original Author: Shay Gal-on
 #endif
 
 /* Actual benchmark execution in iterate */
+__RAM_PROC
 void *iterate(void *pres);
 
 /* Typedef: secs_ret
@@ -71,11 +72,11 @@ CORE_TICKS get_time(void);
 secs_ret   time_in_secs(CORE_TICKS ticks);
 
 /* Misc useful functions */
-ee_u16 crcu8(ee_u8 data, ee_u16 crc);
-ee_u16 crc16(ee_s16 newval, ee_u16 crc);
-ee_u16 crcu16(ee_u16 newval, ee_u16 crc);
-ee_u16 crcu32(ee_u32 newval, ee_u16 crc);
-ee_u8  check_data_types(void);
+__RAM_PROC ee_u16 crcu8(ee_u8 data, ee_u16 crc);
+__RAM_PROC ee_u16 crc16(ee_s16 newval, ee_u16 crc);
+__RAM_PROC ee_u16 crcu16(ee_u16 newval, ee_u16 crc);
+__RAM_PROC ee_u16 crcu32(ee_u32 newval, ee_u16 crc);
+__RAM_PROC ee_u8  check_data_types(void);
 void * portable_malloc(ee_size_t size);
 void   portable_free(void *p);
 ee_s32 parseval(char *valstring);
@@ -164,10 +165,12 @@ ee_u8 core_stop_parallel(core_results *res);
 
 /* list benchmark functions */
 list_head *core_list_init(ee_u32 blksize, list_head *memblock, ee_s16 seed);
+__RAM_PROC 
 ee_u16     core_bench_list(core_results *res, ee_s16 finder_idx);
 
 /* state benchmark functions */
 void   core_init_state(ee_u32 size, ee_s16 seed, ee_u8 *p);
+__RAM_PROC 
 ee_u16 core_bench_state(ee_u32 blksize,
                         ee_u8 *memblock,
                         ee_s16 seed1,
@@ -180,4 +183,5 @@ ee_u32 core_init_matrix(ee_u32      blksize,
                         void *      memblk,
                         ee_s32      seed,
                         mat_params *p);
+__RAM_PROC
 ee_u16 core_bench_matrix(mat_params *p, ee_s16 seed, ee_u16 crc);

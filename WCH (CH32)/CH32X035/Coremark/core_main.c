@@ -104,7 +104,7 @@ char *mem_name[3] = { "Static", "Heap", "Stack" };
 
 */
 
-#if MAIN_HAS_NOARGC
+#if (MAIN_HAS_NOARGC == 0)
 MAIN_RETURN_TYPE
 CoreMark(void)
 {
@@ -115,6 +115,7 @@ MAIN_RETURN_TYPE
 CoreMark(int argc, char *argv[])
 {
 #endif
+
     ee_u16       i, j = 0, num_algorithms = 0;
     ee_s16       known_id = -1, total_errors = 0;
     ee_u16       seedcrc = 0;
