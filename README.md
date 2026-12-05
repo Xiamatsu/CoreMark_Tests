@@ -42,3 +42,4 @@ CH32X035  - update - add test in RAM
 
 - RUN_TEST_SRAM  -  global define for test Coremark in RAM
 - SysTick timer handler define as VTF0 
+- Feature - standart module "save-restore.o" also move in RAM
